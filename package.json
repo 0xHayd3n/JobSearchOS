@@ -1,0 +1,17 @@
+{
+  "name": "job-search-os",
+  "version": "1.0.0",
+  "description": "International & AI-Focused Job Search OS — automated multi-source job discovery, fit scoring, tailored application kits, and outreach CRM.",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
+    "discover": "node src/discover.js",
+    "kit": "node src/cli-kit.js",
+    "rescore": "node src/cli-rescore.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

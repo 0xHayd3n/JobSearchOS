@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JobSearchOS — International & AI Career Command Center</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">JO</div>
+        <div>
+          <div class="brand-name">JobSearchOS</div>
+          <div class="brand-sub">Global · SEA · AI Career Engine</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="overview">
+          <span class="nav-dot"></span>Command Center
+        </button>
+        <button class="nav-btn" data-tab="discover">
+          <span class="nav-dot"></span>Discover &amp; Score
+          <span class="nav-badge" id="badge-discover">0</span>
+        </button>
+        <button class="nav-btn" data-tab="pipeline">
+          <span class="nav-dot"></span>Pipeline Board
+          <span class="nav-badge" id="badge-pipeline">0</span>
+        </button>
+        <button class="nav-btn" data-tab="outreach">
+          <span class="nav-dot"></span>Outreach CRM
+          <span class="nav-badge" id="badge-outreach">0</span>
+        </button>
+        <button class="nav-btn" data-tab="profile">
+          <span class="nav-dot"></span>Profile &amp; Resume
+        </button>
+        <button class="nav-btn" data-tab="strategy">
+          <span class="nav-dot"></span>SEA &amp; Visa Playbook
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-primary btn-full" id="btn-run-discovery">
+          Scan Live Job Boards
+        </button>
+        <button class="btn btn-secondary btn-full" id="btn-open-add-job">
+          + Add External Job
+        </button>
+        <div class="last-run-meta" id="last-run-meta">No scans yet</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Command Center</h1>
+          <p id="page-subtitle">Targeting Southeast Asia, Global Remote &amp; AI-Friendly Teams (Outside Australia)</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="status-pill" id="profile-status-pill">Profile: Needs Resume</div>
+        </div>
+      </header>
+
+      <div id="toast-container" class="toast-container"></div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-view active" id="tab-overview">
+        <div id="onboarding-banner" class="banner hidden">
+          <div>
+            <strong>Import your resume to unlock personalized scoring &amp; 1-click tailored application kits</strong>
+            <p>Drop your resume text in the Profile tab (or paste it in chat). JobSearchOS will re-score every role and generate truthful, ATS-clean resumes + outreach drafts.</p>
+          </div>
+          <button class="btn btn-primary" data-goto-tab="profile">Import Resume Now</button>
+        </div>
+
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Top Actionable Matches (Outside Australia)</h2>
+              <button class="btn btn-ghost btn-sm" data-goto-tab="discover">View All →</button>
+            </div>
+            <div id="top-matches-list" class="compact-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Application Funnel &amp; Source Health</h2>
+            </div>
+            <div id="funnel-chart" class="funnel"></div>
+            <div class="divider"></div>
+            <h3 class="mini-heading">Last Discovery Run Breakdown</h3>
+            <div id="source-health" class="source-health"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DISCOVER -->
+      <section class="tab-view" id="tab-discover">
+        <div class="filter-bar">
+          <input type="search" id="filter-search" class="input" placeholder="Search company, role, skill, city (e.g. Bangkok, Solutions, AI, Supabase)..." />
+          <select id="filter-track" class="select">
+            <option value="all">All Role Tracks</option>
+            <option value="solutions_fde">Solutions / Forward-Deployed</option>
+            <option value="product_tpm">Product / Technical PM</option>
+            <option value="ai_fullstack_eng">AI / Full-Stack Engineering</option>
+            <option value="devrel_growth">DevRel / Developer Advocate</option>
+            <option value="other">General Tech / Business</option>
+          </select>
+          <select id="filter-source" class="select">
+            <option value="all">All Sources</option>
+            <option value="greenhouse">Greenhouse ATS</option>
+            <option value="ashby">Ashby ATS</option>
+            <option value="lever">Lever ATS</option>
+            <option value="hn-who-is-hiring">HN Who's Hiring</option>
+            <option value="remotive">Remotive</option>
+            <option value="jobicy">Jobicy</option>
+            <option value="remoteok">RemoteOK</option>
+            <option value="arbeitnow">Arbeitnow</option>
+            <option value="manual">Manual Add</option>
+          </select>
+          <select id="filter-min-score" class="select">
+            <option value="0">Any Score</option>
+            <option value="55">Score 55+</option>
+            <option value="65" selected>Score 65+</option>
+            <option value="75">Score 75+ (Top Tier)</option>
+          </select>
+        </div>
+
+        <div class="toggle-pills">
+          <label class="pill-toggle">
+            <input type="checkbox" id="toggle-outside-au" checked />
+            <span>Outside Australia Only</span>
+          </label>
+          <label class="pill-toggle">
+            <input type="checkbox" id="toggle-sea-remote" />
+            <span>SEA &amp; Global Remote Only</span>
+          </label>
+          <label class="pill-toggle">
+            <input type="checkbox" id="toggle-ai-only" />
+            <span>AI-Friendly Only</span>
+          </label>
+          <label class="pill-toggle">
+            <input type="checkbox" id="toggle-junior-friendly" />
+            <span>Hide Staff/Director+</span>
+          </label>
+          <span class="result-count" id="discover-count">0 matches</span>
+        </div>
+
+        <div class="split-layout">
+          <div class="job-list" id="discover-list"></div>
+          <div class="job-detail panel" id="job-detail-panel">
+            <div class="empty-state">Select a job on the left to inspect its fit breakdown, visa/relocation notes, and generate a tailored Application Kit.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PIPELINE -->
+      <section class="tab-view" id="tab-pipeline">
+        <div class="kanban-board" id="kanban-board"></div>
+      </section>
+
+      <!-- TAB 4: OUTREACH CRM -->
+      <section class="tab-view" id="tab-outreach">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Direct Founder &amp; Hiring Manager Outreach</h2>
+            <button class="btn btn-primary btn-sm" id="btn-add-outreach">+ Log Outreach Contact</button>
+          </div>
+          <p class="muted-note">Cold ATS applications have a ~2–5% reply rate internationally. Pair every top-tier application with a direct, proof-of-work note to a founder, hiring manager, or Solutions/Product lead.</p>
+          <div id="outreach-table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PROFILE & RESUME -->
+      <section class="tab-view" id="tab-profile">
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>1. Quick Import Raw Resume</h2>
+            </div>
+            <p class="muted-note">Paste your entire resume text (copy-pasted from PDF/Word/Docs). JobSearchOS saves it to <code>profile/resume-raw.md</code>, extracts your skills, projects, experience &amp; education into <code>profile/master-profile.json</code>, and instantly re-scores all jobs.</p>
+            <textarea id="raw-resume-input" class="textarea tall" placeholder="Paste your resume text here..."></textarea>
+            <div class="row-actions">
+              <button class="btn btn-primary" id="btn-import-resume">Parse Resume &amp; Re-Score All Jobs</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>2. Structured Profile &amp; Skills</h2>
+              <button class="btn btn-primary btn-sm" id="btn-save-profile">Save &amp; Re-Score</button>
+            </div>
+            <div class="form-grid">
+              <label>Full Name<input id="prof-name" class="input" /></label>
+              <label>Email<input id="prof-email" class="input" /></label>
+              <label>GitHub URL<input id="prof-github" class="input" placeholder="https://github.com/..." /></label>
+              <label>LinkedIn URL<input id="prof-linkedin" class="input" placeholder="https://linkedin.com/in/..." /></label>
+              <label>Portfolio URL<input id="prof-portfolio" class="input" placeholder="https://..." /></label>
+              <label>Headline<input id="prof-headline" class="input" /></label>
+            </div>
+            <label class="field-block">Core Skills (comma-separated)
+              <textarea id="prof-skills-core" class="textarea short"></textarea>
+            </label>
+            <label class="field-block">Secondary Skills (comma-separated)
+              <textarea id="prof-skills-secondary" class="textarea short"></textarea>
+            </label>
+            <label class="field-block">Master Profile JSON (Projects, Experience &amp; Education)
+              <textarea id="prof-json-editor" class="textarea code"></textarea>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top: 16px;">
+          <div class="panel-header">
+            <h2>3. Company ATS Watchlist (Direct Greenhouse / Ashby / Lever Boards)</h2>
+            <button class="btn btn-secondary btn-sm" id="btn-add-board">+ Add Company Board</button>
+          </div>
+          <p class="muted-note">JobSearchOS pulls directly from these companies' live ATS boards so you beat aggregator lag.</p>
+          <div id="watchlist-chips" class="chip-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: STRATEGY PLAYBOOK -->
+      <section class="tab-view" id="tab-strategy">
+        <div class="strategy-grid">
+          <div class="panel">
+            <h2>Your Unfair Positioning Wedge</h2>
+            <p class="muted-note">Competing head-on with 500 pure CS grads for "Junior SWE" is the hardest path. Your <strong>Bachelor of Business + Full-Stack &amp; AI Builder</strong> combo is a huge advantage in three high-demand tracks:</p>
+            <ul class="strategy-list">
+              <li><strong>1. Solutions Engineer / Forward-Deployed Engineer (FDE) / AI Implementation:</strong> AI startups desperately need people who can talk to business buyers AND build working integrations/prototypes. Often pays more than Junior SWE with a fraction of the competition.</li>
+              <li><strong>2. Technical PM / Associate PM / Product Engineer (AI &amp; DevTools):</strong> Teams building AI tools want PMs who can actually ship prototypes, write prompts/evals, and debug APIs themselves.</li>
+              <li><strong>3. Founding / Junior Full-Stack AI Engineer at 5–50 person startups:</strong> Small AI-native teams (especially on HN Who's Hiring &amp; Ashby boards) hire for shipped proof-of-work and commercial ownership over years of enterprise tenure.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h2>Southeast Asia + Global Visa Playbook (From Australia)</h2>
+            <ul class="strategy-list">
+              <li><strong>Play A — USD/Global Remote + Live in SEA (Highest Leverage):</strong> Land a Global/APAC remote role (paid via Deel/Remote/contractor) and live legally in <strong>Thailand</strong> on the 5-year <em>Destination Thailand Visa (DTV)</em> (180 days/entry, extendable) or <strong>Indonesia/Bali</strong> on the 1-year <em>E33G Remote Worker Visa</em>.</li>
+              <li><strong>Play B — Direct SEA Tech Hubs (Sponsorship):</strong> Target <strong>Bangkok</strong> (Agoda &amp; BOI-promoted tech companies sponsor work permits smoothly), <strong>Singapore</strong> (Employment Pass / COMPASS — Cloudflare, Stripe, Datadog, Grab, Wise, Airwallex), and <strong>Ho Chi Minh City / Jakarta</strong> tech startups.</li>
+              <li><strong>Play C — Global AI Hubs (Australian Citizen Shortcuts):</strong>
+                <br>• <strong>United States:</strong> Australian citizens with a Bachelor degree qualify for the <strong>E-3 Visa</strong> (fast, renewable, almost never hits cap — way easier than H-1B).
+                <br>• <strong>United Kingdom:</strong> Australians under 35 can use the <strong>Youth Mobility Scheme</strong> (2–3 years unrestricted work rights, zero employer sponsorship required!).
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel full-span">
+            <h2>Weekly High-Conversion Cadence (How This System Gets You Hired)</h2>
+            <div class="cadence-grid">
+              <div class="cadence-card">
+                <div class="cadence-num">01</div>
+                <h3>Daily Automated Scan</h3>
+                <p>Click <strong>Scan Live Job Boards</strong> (or let your T3 daily scheduled task run) to surface fresh SEA, Global Remote &amp; AI-native roles scored 65+.</p>
+              </div>
+              <div class="cadence-card">
+                <div class="cadence-num">02</div>
+                <h3>Shortlist 3–5 Sniper Roles / Day</h3>
+                <p>Skip mass-applying to 100 random posts. Pick 3–5 high-fit roles where your Business + AI/Full-Stack hybrid actually shines.</p>
+              </div>
+              <div class="cadence-card">
+                <div class="cadence-num">03</div>
+                <h3>Generate Kit + 90-Sec Proof</h3>
+                <p>Click <strong>Generate Application Kit</strong> to get a tailored PDF resume, cover note &amp; gap brief. For dream AI startups, record a 60–90s Loom demo or tiny prototype using their API.</p>
+              </div>
+              <div class="cadence-card">
+                <div class="cadence-num">04</div>
+                <h3>Direct Outreach + 5-Day Follow-Up</h3>
+                <p>Send the cold email / LinkedIn note from <code>outreach.md</code> to the founder or hiring manager and log it in <strong>Outreach CRM</strong> with a 5-day follow-up reminder.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD EXTERNAL JOB -->
+  <div class="modal-backdrop hidden" id="modal-add-job">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add External Job (LinkedIn, YC, Wellfound, etc.)</h3>
+        <button class="icon-btn" data-close-modal="modal-add-job">✕</button>
+      </div>
+      <div class="form-grid">
+        <label>Company *<input id="add-job-company" class="input" placeholder="e.g. Supabase" /></label>
+        <label>Role Title *<input id="add-job-title" class="input" placeholder="e.g. Solutions Engineer" /></label>
+        <label>Location<input id="add-job-location" class="input" placeholder="e.g. Global Remote / Bangkok / Singapore" /></label>
+        <label>Job URL<input id="add-job-url" class="input" placeholder="https://..." /></label>
+        <label>Salary (optional)<input id="add-job-salary" class="input" placeholder="e.g. $90k–$120k USD" /></label>
+        <label>Direct Contact Email (optional)<input id="add-job-email" class="input" placeholder="founder@company.com" /></label>
+      </div>
+      <label class="field-block">Paste Job Description
+        <textarea id="add-job-desc" class="textarea" placeholder="Paste the JD here so JobSearchOS can score it, identify skill gaps, and tailor your resume &amp; outreach..."></textarea>
+      </label>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="modal-add-job">Cancel</button>
+        <button class="btn btn-primary" id="btn-submit-add-job">Add &amp; Score Job</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD OUTREACH -->
+  <div class="modal-backdrop hidden" id="modal-add-outreach">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Log Direct Outreach Contact</h3>
+        <button class="icon-btn" data-close-modal="modal-add-outreach">✕</button>
+      </div>
+      <div class="form-grid">
+        <label>Company *<input id="out-company" class="input" /></label>
+        <label>Role Title<input id="out-role" class="input" /></label>
+        <label>Contact Name *<input id="out-name" class="input" placeholder="e.g. Jane Doe" /></label>
+        <label>Contact Role<input id="out-title" class="input" placeholder="e.g. Head of Solutions / Co-founder" /></label>
+        <label>Channel
+          <select id="out-channel" class="select">
+            <option value="Email">Email</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="X / Twitter">X / Twitter</option>
+            <option value="Discord / Slack">Discord / Slack</option>
+          </select>
+        </label>
+        <label>Email / Profile URL<input id="out-handle" class="input" placeholder="jane@company.com or linkedin url" /></label>
+        <label>Status
+          <select id="out-status" class="select">
+            <option value="to_contact">To Contact</option>
+            <option value="sent">Message Sent</option>
+            <option value="followed_up">Followed Up</option>
+            <option value="replied">Replied</option>
+            <option value="call_booked">Call Booked</option>
+          </select>
+        </label>
+        <label>Follow-Up Date<input id="out-followup" type="date" class="input" /></label>
+      </div>
+      <input type="hidden" id="out-job-id" />
+      <label class="field-block">Notes / Angle
+        <textarea id="out-notes" class="textarea short" placeholder="What proof-of-work or angle did you send?"></textarea>
+      </label>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="modal-add-outreach">Cancel</button>
+        <button class="btn btn-primary" id="btn-submit-outreach">Save Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: APPLICATION KIT STUDIO -->
+  <div class="modal-backdrop hidden" id="modal-kit">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="kit-modal-title">Application Kit</h3>
+          <div class="muted-note" id="kit-modal-path"></div>
+        </div>
+        <div class="row-actions">
+          <a id="kit-resume-open" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Open Printable Resume (PDF) ↗</a>
+          <button class="icon-btn" data-close-modal="modal-kit">✕</button>
+        </div>
+      </div>
+      <div class="kit-tabs">
+        <button class="kit-tab active" data-kit-tab="cover">Cover Note</button>
+        <button class="kit-tab" data-kit-tab="outreach">Cold Outreach Scripts</button>
+        <button class="kit-tab" data-kit-tab="brief">Interview &amp; Visa Brief</button>
+        <button class="kit-tab" data-kit-tab="resume">Resume Preview</button>
+      </div>
+      <div class="kit-body">
+        <div id="kit-pane-text">
+          <div class="row-actions" style="margin-bottom: 8px;">
+            <button class="btn btn-secondary btn-sm" id="btn-copy-kit">Copy to Clipboard</button>
+          </div>
+          <pre id="kit-content-pre" class="kit-pre"></pre>
+        </div>
+        <iframe id="kit-resume-frame" class="kit-iframe hidden"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD ATS BOARD -->
+  <div class="modal-backdrop hidden" id="modal-add-board">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Company to Direct ATS Watchlist</h3>
+        <button class="icon-btn" data-close-modal="modal-add-board">✕</button>
+      </div>
+      <div class="form-grid">
+        <label>ATS Provider
+          <select id="board-provider" class="select">
+            <option value="greenhouse">Greenhouse (boards.greenhouse.io/TOKEN)</option>
+            <option value="ashby">Ashby (jobs.ashbyhq.com/TOKEN)</option>
+            <option value="lever">Lever (jobs.lever.co/TOKEN)</option>
+          </select>
+        </label>
+        <label>Company Name<input id="board-company" class="input" placeholder="e.g. OpenAI" /></label>
+        <label>Board Token (URL slug)<input id="board-token" class="input" placeholder="e.g. openai" /></label>
+        <label>Tags (comma-separated)<input id="board-tags" class="input" placeholder="ai-native, global-remote, sea-hub" /></label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="modal-add-board">Cancel</button>
+        <button class="btn btn-primary" id="btn-submit-board">Add Board</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

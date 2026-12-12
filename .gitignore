@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+data/
+applications/
+profile/master-profile.json
+profile/resume-raw.md

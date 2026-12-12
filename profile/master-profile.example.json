@@ -1,0 +1,71 @@
+{
+  "profileComplete": false,
+  "candidate": {
+    "fullName": "Your Name",
+    "email": "you@example.com",
+    "phone": "",
+    "currentLocation": "Australia",
+    "citizenship": "Australian",
+    "links": {
+      "github": "https://github.com/yourusername",
+      "linkedin": "https://linkedin.com/in/yourusername",
+      "portfolio": "",
+      "x": ""
+    },
+    "headline": "Full-Stack AI Builder & Business-Minded Solutions / Product Technologist",
+    "positioningTracks": {
+      "solutions": "Business-educated full-stack builder bridging technical execution and commercial outcomes.",
+      "product": "Technical product builder combining business foundations with hands-on full-stack & AI prototyping.",
+      "engineering": "Pragmatic full-stack & AI product engineer shipping web apps, developer tools, and LLM workflows."
+    }
+  },
+  "preferences": {
+    "workModes": ["remote_global", "relocation"],
+    "excludeCountries": ["Australia Only"],
+    "priorityRegions": ["Thailand", "Bangkok", "Vietnam", "Indonesia", "Singapore", "Southeast Asia", "APAC", "Worldwide", "Global", "Remote"],
+    "targetRoles": ["Solutions Engineer", "Forward Deployed Engineer", "Product Operations", "Technical Product Manager", "Developer Relations", "Full-Stack Engineer", "AI Engineer"],
+    "seniorityLevel": "junior_to_mid",
+    "aiFriendlyBoost": true
+  },
+  "skills": {
+    "core": ["TypeScript", "JavaScript", "React", "Node.js", "SQL", "REST APIs", "AI Workflows", "Product Strategy"],
+    "secondary": ["Python", "Supabase", "Figma", "Salesforce", "Technical Writing"]
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Business",
+      "institution": "Your University",
+      "period": "2021 – 2025",
+      "highlights": ["Add key academic projects, leadership, or honors here."]
+    }
+  ],
+  "experience": [
+    {
+      "title": "Your Role",
+      "company": "Your Company",
+      "location": "City",
+      "period": "2024 – 2025",
+      "tags": ["full-stack", "product", "solutions"],
+      "bullets": ["Replace this template by pasting your resume in the Profile & Resume tab."]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Your Flagship Project",
+      "role": "Creator",
+      "url": "https://github.com/yourusername/your-repo",
+      "tags": ["ai", "full-stack", "devtools"],
+      "summary": "Brief description of the problem solved and technical stack.",
+      "bullets": ["Concrete outcome, adoption metrics, or benchmark results."]
+    }
+  ],
+  "visaContext": {
+    "australianCitizen": true,
+    "notes": [
+      "Thailand DTV (Destination Thailand Visa) for foreign-company remote work.",
+      "Indonesia E33G Remote Worker Visa for foreign-company employees.",
+      "Singapore Employment Pass (EP) / COMPASS for SEA hub roles.",
+      "US E-3 Visa for Australian citizens with a Bachelor degree."
+    ]
+  }
+}

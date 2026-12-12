@@ -1,0 +1,67 @@
+{
+  "description": "Verified watchlist of AI-native, developer-tool, global-remote, and Southeast Asia / APAC-friendly companies with live public ATS boards.",
+  "feeds": {
+    "remotive": {
+      "enabled": true,
+      "categories": [
+        "software-dev",
+        "product",
+        "sales-business",
+        "data",
+        "all-others"
+      ]
+    },
+    "jobicy": {
+      "enabled": true,
+      "count": 50
+    },
+    "arbeitnow": {
+      "enabled": true,
+      "pages": 2
+    },
+    "remoteok": {
+      "enabled": true
+    },
+    "hnWhoIsHiring": {
+      "enabled": true,
+      "maxComments": 120
+    }
+  },
+  "atsBoards": {
+    "greenhouse": [
+      { "token": "anthropic", "company": "Anthropic", "tags": ["ai-native", "devtools", "relocation"] },
+      { "token": "vercel", "company": "Vercel", "tags": ["ai-native", "devtools", "global-remote"] },
+      { "token": "gitlab", "company": "GitLab", "tags": ["devtools", "global-remote", "async"] },
+      { "token": "cloudflare", "company": "Cloudflare", "tags": ["devtools", "sea-hub", "singapore", "ai-friendly"] },
+      { "token": "datadog", "company": "Datadog", "tags": ["devtools", "sea-hub", "singapore", "solutions"] },
+      { "token": "stripe", "company": "Stripe", "tags": ["fintech", "sea-hub", "singapore", "solutions"] },
+      { "token": "figma", "company": "Figma", "tags": ["product", "devtools", "ai-friendly", "apac"] },
+      { "token": "agoda", "company": "Agoda", "tags": ["sea-hub", "thailand", "bangkok", "relocation"] },
+      { "token": "wise", "company": "Wise", "tags": ["sea-hub", "singapore", "relocation", "product"] },
+      { "token": "scaleai", "company": "Scale AI", "tags": ["ai-native", "solutions", "forward-deployed"] },
+      { "token": "remotecom", "company": "Remote", "tags": ["global-remote", "async", "apac"] },
+      { "token": "assemblyai", "company": "AssemblyAI", "tags": ["ai-native", "devtools", "remote"] },
+      { "token": "mixpanel", "company": "Mixpanel", "tags": ["product", "solutions", "singapore", "apac"] }
+    ],
+    "ashby": [
+      { "token": "supabase", "company": "Supabase", "tags": ["ai-native", "devtools", "global-remote", "sea-friendly"] },
+      { "token": "posthog", "company": "PostHog", "tags": ["devtools", "global-remote", "product-engineer"] },
+      { "token": "linear", "company": "Linear", "tags": ["devtools", "product", "global-remote"] },
+      { "token": "elevenlabs", "company": "ElevenLabs", "tags": ["ai-native", "global-remote", "solutions", "forward-deployed"] },
+      { "token": "replit", "company": "Replit", "tags": ["ai-native", "devtools", "solutions"] },
+      { "token": "perplexity", "company": "Perplexity", "tags": ["ai-native", "product", "solutions"] },
+      { "token": "cohere", "company": "Cohere", "tags": ["ai-native", "solutions", "forward-deployed"] },
+      { "token": "modal", "company": "Modal", "tags": ["ai-native", "devtools"] },
+      { "token": "langfuse", "company": "Langfuse", "tags": ["ai-native", "devtools", "global-remote"] },
+      { "token": "n8n", "company": "n8n", "tags": ["ai-native", "automation", "remote"] },
+      { "token": "raycast", "company": "Raycast", "tags": ["devtools", "ai-friendly", "remote"] },
+      { "token": "deel", "company": "Deel", "tags": ["global-remote", "apac", "solutions"] },
+      { "token": "lovable", "company": "Lovable", "tags": ["ai-native", "devtools", "product"] },
+      { "token": "vapi", "company": "Vapi", "tags": ["ai-native", "solutions", "devtools"] },
+      { "token": "langchain", "company": "LangChain", "tags": ["ai-native", "devtools", "solutions"] }
+    ],
+    "lever": [
+      { "token": "neon", "company": "Neon", "tags": ["devtools", "global-remote", "ai-friendly"] }
+    ]
+  }
+}
