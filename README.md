@@ -1,50 +1,69 @@
 # JobSearchOS
 
-An end-to-end **International & AI Career Command Center** built specifically for landing a job **outside Australia** (targeting **Southeast Asia**, **Global Remote**, and **AI-friendly hubs**) by leveraging the rare **Bachelor of Business + Full-Stack & AI Builder** hybrid profile.
+[![Node](https://img.shields.io/badge/node-%E2%89%A5%2020-brightgreen)](package.json)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-blue)](package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-## What It Does
+> A local-first, zero-dependency **International & AI Career Command Center** — direct multi-ATS job discovery (Greenhouse, Ashby, Lever, HN Who's Hiring), explainable visa & fit scoring, 1-click tailored PDF resume kits, and outreach CRM.
 
-1. **Multi-Source Live Job Discovery (`npm run discover`)**
-   - Pulls directly from live company ATS boards (**Greenhouse**, **Ashby**, **Lever**) across AI-native leaders (Anthropic, Vercel, Supabase, PostHog, ElevenLabs, Replit, Linear, Langfuse, n8n, Scale AI, etc.) and Southeast Asia hubs (Agoda/Bangkok, Grab, Cloudflare, Stripe, Datadog, Wise, Airwallex, Deel, Remote).
-   - Pulls global remote & startup listings from **Hacker News "Who is Hiring?"**, **Remotive**, **Jobicy**, **RemoteOK**, and **Arbeitnow**.
-   - Zero API keys or paid subscriptions required.
+<p align="center">
+  <img src="docs/dashboard-preview.png" alt="JobSearchOS Command Center Dashboard" width="900" />
+</p>
 
-2. **Explainable International / SEA / AI Fit Scoring (`src/scorer.js`)**
-   - Scores every listing `0–100` with a transparent breakdown across:
-     - **Location & Visa Fit:** Prioritizes Southeast Asia (Thailand, Vietnam, Indonesia, Singapore, Malaysia) and Global Remote roles (SEA digital-nomad compatible), deprioritizes Australia-only listings, and flags US/EU-only restrictions.
-     - **Role Archetype Fit:** Rewards high-leverage tracks for Business + Full-Stack hybrids (**Solutions / Forward-Deployed Engineer**, **Technical PM / Product Engineer**, **Junior-to-Mid AI / Full-Stack Engineer**, **DevRel**).
-     - **Seniority Calibration:** Boosts entry/junior/associate/startup-open roles and penalizes Staff/Director/10+ yr requirements.
-     - **AI & Stack Match:** Matches against your structured skills in `profile/master-profile.json`.
+## Why JobSearchOS Exists
 
-3. **1-Click Tailored Application Kits (`applications/<company>-<role>/`)**
-   - **`resume.html`** — Print-to-PDF, ATS-clean single-page resume tailored to the role track (strictly truthful — only uses your verified experience & projects, ranked by relevance).
-   - **`cover-note.md`** — Crisp 3-paragraph application note.
-   - **`outreach.md`** — Cold email to founder/hiring manager, LinkedIn connection note (<300 chars), and 5-day follow-up.
-   - **`brief.md`** — Skill gap analysis, visa/relocation angle, and tailored interview questions.
+International job hunting is broken by aggregator lag, ghost postings, hidden US/EU-only restrictions, and generic spam applications. JobSearchOS replaces spreadsheets and paid SaaS trackers with a fast, agent-friendly local system:
 
-4. **Local Web Dashboard (`npm run dev` → `http://localhost:4173`)**
-   - **Command Center** — KPIs, application funnel, and top daily matches.
-   - **Discover & Score** — Instant filters for Outside Australia, SEA/Global Remote, AI-Friendly, Track, and Source, plus **+ Add External Job** (paste any LinkedIn/Wellfound/YC listing).
-   - **Pipeline Board** — Kanban tracker (`Shortlisted → Kit Ready → Applied → Outreach Sent → Interview → Offer`).
-   - **Outreach CRM** — Track direct contacts & 5-day follow-ups.
-   - **Profile & Resume** — Paste your raw resume to auto-populate `profile/master-profile.json` and re-score every job immediately.
-   - **SEA & Visa Playbook** — Actionable strategy for Thailand DTV, Indonesia E33G, Singapore EP, US E-3, and UK Youth Mobility.
+- **Zero API keys, zero runtime dependencies, zero subscriptions** — runs on built-in Node.js `fetch`, `http`, and `node:test`. Starts in `<200ms`.
+- **Beats aggregator lag via direct ATS ingestion** — pulls live listings directly from public **Greenhouse**, **Ashby**, and **Lever** company boards alongside **Hacker News "Who is Hiring?"**, **Remotive**, **Jobicy**, **RemoteOK**, and **Arbeitnow** (2,100+ listings scanned in ~10s).
+- **Explainable International & Visa Fit Scoring** — scores every job `0–100` with a transparent breakdown across location/remote compatibility, role track (*Solutions / Forward-Deployed*, *Product / Technical PM*, *AI / Full-Stack*, *DevRel*), seniority calibration, and skill match, while automatically flagging geo-restrictions.
+- **Strictly Truthful Application Kits** — for any shortlisted job, generates a print-to-PDF single-page `resume.html` (reordering your verified experience & projects by JD overlap — never fabricating claims), a 3-paragraph `cover-note.md`, hiring-manager `outreach.md` scripts, and an honest skill-gap `brief.md`.
+- **Privacy-First Local Storage** — your personal resume (`profile/master-profile.json`, `profile/resume-raw.md`), pipeline (`data/`), and generated kits (`applications/`) are gitignored by default.
 
 ## Quick Start
 
-```powershell
-# 1. Run tests
+```bash
+git clone https://github.com/0xHayd3n/JobSearchOS.git
+cd JobSearchOS
+
+# 1. Run unit & HTTP tests
 npm test
 
-# 2. Scan live job boards
+# 2. Scan live ATS boards & remote feeds
 npm run discover
 
-# 3. Launch the local dashboard (http://localhost:4173)
+# 3. Launch the local dashboard at http://localhost:4173
 npm run dev
 ```
 
+Open **`http://localhost:4173`**, paste your resume in the **Profile & Resume** tab to populate `profile/master-profile.json` and immediately re-score every role, then generate tailored kits from **Discover & Score** or **Pipeline Board**.
+
 ## CLI Helpers
 
-- `npm run discover` — Run a full multi-source discovery scan and update `data/jobs.json`.
-- `npm run rescore` — Re-score all tracked jobs after editing `profile/master-profile.json`.
-- `npm run kit -- <jobId>` — Generate a tailored Application Kit for a specific job from the terminal.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the local web dashboard at `http://localhost:4173` |
+| `npm run discover` | Run a full live scan across all enabled ATS boards and job feeds |
+| `npm run rescore` | Re-score all tracked jobs after updating `profile/master-profile.json` |
+| `npm run kit -- <jobId>` | Generate a tailored Application Kit (`resume.html`, `cover-note.md`, `outreach.md`, `brief.md`) |
+| `npm test` | Run core unit and HTTP server tests (`node --test`) |
+
+## Architecture
+
+```text
+config/watchlist.json             # Editable Greenhouse, Ashby & Lever company board tokens + feeds
+profile/master-profile.example.json # Public template (your private master-profile.json stays local)
+src/
+├── sources.js                    # Parallel pooled connectors for 8 live public ATS/job sources
+├── scorer.js                     # Explainable international, visa, seniority & skill-match scorer
+├── discover.js                   # Deduplicating discovery orchestrator preserving pipeline state
+├── parser.js                     # Heuristic raw-resume text parser
+├── generator.js                  # Print-to-PDF HTML resume, cover note, outreach & prep brief generator
+├── store.js                      # Atomic JSON persistence & HTML sanitization
+└── server.js                     # Zero-dependency local HTTP API & static dashboard server
+public/                           # Dark-mode SPA: Command Center, Discover, Kanban, CRM, Profile, Playbook
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
